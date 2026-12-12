@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { auth } from "@/auth";
 import { ModeBanner } from "@/components/ModeBanner";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -104,6 +105,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <SiteFooter sourceCount={allSources().length} articleCount={status.articleCount} dict={dict} />
           </TranslateProvider>
         </LocaleProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
